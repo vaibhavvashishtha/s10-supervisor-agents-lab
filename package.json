@@ -17,6 +17,7 @@
     "scope": "tsx scripts/scope-check.ts",
     "factory": "tsx scripts/factory.ts",
     "agents": "tsx src/factory/spawn.ts",
+    "control-room": "tsx src/control-room/start.ts",
     "queue": "tsx scripts/queue.ts",
     "triage": "tsx scripts/triage.ts",
     "approve": "tsx scripts/decide.ts approve",

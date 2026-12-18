@@ -1,13 +1,11 @@
 // npm run triage -- rev-0001      send one report from today's inbox to the Triage Supervisor (over A2A)
 // npm run triage -- --all         send all 20, one after another, and print the tally
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { connect, send } from '../src/a2a/client.js';
 import { userMessage } from '../src/a2a/parts.js';
-import type { ReviewItem } from '../src/shared/contract.js';
+import { loadReports } from '../src/runtime/reports.js';
 import { agentUrl, paths } from './lib.js';
 
-const inbox = JSON.parse(readFileSync(join(paths.root, 'data/reports/inbox.json'), 'utf8')) as ReviewItem[];
+const inbox = loadReports(paths);
 const want = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const all = process.argv.includes('--all');
 const reports = all ? inbox : inbox.filter((r) => want.includes(r.id));

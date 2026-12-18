@@ -1,13 +1,11 @@
 // npm run queue: today's reports, what was decided, what waits for a person, and every change request.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { Ledger } from '../src/agents/supervisor/ledger.js';
 import { ChangeStore } from '../src/agents/fix/changes.js';
 import { listPaused } from '../src/runtime/paused.js';
-import type { ReviewItem } from '../src/shared/contract.js';
+import { loadReports } from '../src/runtime/reports.js';
 import { paths } from './lib.js';
 
-const inbox = JSON.parse(readFileSync(join(paths.root, 'data/reports/inbox.json'), 'utf8')) as ReviewItem[];
+const inbox = loadReports(paths);
 const ledger = new Ledger(paths.runs);
 let open = 0;
 console.log('Report    Reason       Decision      Detail');

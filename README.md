@@ -9,12 +9,14 @@ guardrails, and waits for a person to apply it. Every agent is made from a spec 
 
 - Learner guide: [LAB-S10.md](LAB-S10.md) · Case: [docs/s10/case.md](docs/s10/case.md)
 - Architecture: [docs/s10/architecture.md](docs/s10/architecture.md) · Design review (deliverable): [docs/s10/design-review.md](docs/s10/design-review.md)
+- Control room demo: [docs/s10/control-room.md](docs/s10/control-room.md)
 - Working on this repo with Claude Code: [docs/CLAUDE-CODE-HANDOFF.md](docs/CLAUDE-CODE-HANDOFF.md)
 
 | Command | What it does |
 | --- | --- |
 | `npm run agents` | Start every agent in `agents/*.agent.yaml` (supervisor :4310, fix builder :4320, notifier :4330) |
 | `npm run factory -- list` / `card <id>` / `new <id> <template>` | The Agent Factory: specs, generated Agent Cards, a new spec from a template |
+| `npm run control-room` | The agents plus one page to run them from: http://localhost:4300 (instead of `npm run agents`) |
 | `npm run triage -- rev-0001` / `--all` | Send one report, or the day's 20, to the Triage Supervisor over A2A |
 | `npm run queue` | Decisions, what waits for a person, change requests |
 | `npm run approve -- <rev-…/CR-…> --by <name>` / `npm run reject -- …` | A person resumes a paused task |

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahayak control room</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Sahayak control room</h1>
+  <ul id="agents" class="agents" aria-label="Agents running"></ul>
+  <div id="reset" class="reset"></div>
+</header>
+<p id="notice" class="notice" role="status"></p>
+<main>
+  <section class="col" aria-labelledby="h-ask">
+    <h2 id="h-ask">Resident asks</h2>
+    <form id="ask">
+      <label for="question">Your question</label>
+      <div class="ask">
+        <input id="question" autocomplete="off" maxlength="300" aria-describedby="question-hint">
+        <button type="submit">Ask</button>
+      </div>
+      <p id="question-hint" class="hint">For example: When is the March pension paid?</p>
+    </form>
+    <div id="answer"></div>
+  </section>
+
+  <section class="col" aria-labelledby="h-queue">
+    <div class="head">
+      <h2 id="h-queue">Supervisor queue</h2>
+      <button type="button" id="triage-all" data-key="all">Triage all</button>
+    </div>
+    <p id="tally" class="hint"></p>
+    <div id="trace"></div>
+    <ul id="queue" class="queue"></ul>
+  </section>
+
+  <section class="col" aria-labelledby="h-people">
+    <h2 id="h-people">Waiting for a person</h2>
+    <label for="by">Who is deciding?</label>
+    <input id="by" autocomplete="off" aria-describedby="by-error">
+    <p id="by-error" class="error" role="alert"></p>
+    <div id="people"></div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
